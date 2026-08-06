@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { signInWithPopup } from 'firebase/auth';
 import { API_BASE } from '../config';
+import { auth, googleProvider, hasFirebaseConfig } from '../firebase';
 
 const AuthContext = createContext();
 
@@ -70,6 +72,32 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const loginWithGoogle = async () => {
+    try {
+      if (!hasFirebaseConfig || !auth || !googleProvider) {
+        return { success: false, error: 'Google login is not configured yet' };
+      }
+
+      const result = await signInWithPopup(auth, googleProvider);
+      const firebaseUser = result.user;
+      const user = {
+        id: firebaseUser.uid,
+        name: firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Google User',
+        email: firebaseUser.email,
+        role: 'user',
+        photoURL: firebaseUser.photoURL || null,
+        provider: 'google'
+      };
+
+      setCurrentUser(user);
+      localStorage.setItem('user', JSON.stringify(user));
+      localStorage.setItem('token', await firebaseUser.getIdToken());
+      return { success: true, user };
+    } catch (error) {
+      return { success: false, error: error.message || 'Google login failed' };
+    }
+  };
+
   const logout = () => {
     setCurrentUser(null);
     localStorage.removeItem('user');
@@ -79,6 +107,7 @@ export const AuthProvider = ({ children }) => {
   const value = {
     currentUser,
     login,
+    loginWithGoogle,
     register,
     logout
   };

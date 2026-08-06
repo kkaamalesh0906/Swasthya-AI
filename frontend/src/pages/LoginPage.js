@@ -9,7 +9,7 @@ const LoginPage = () => {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -49,6 +49,20 @@ const LoginPage = () => {
       setError('Demo login failed');
     }
     
+    setLoading(false);
+  };
+
+  const googleLogin = async () => {
+    setLoading(true);
+    setError('');
+
+    const result = await loginWithGoogle();
+    if (result.success) {
+      navigate('/dashboard');
+    } else {
+      setError(result.error);
+    }
+
     setLoading(false);
   };
 
@@ -118,6 +132,19 @@ const LoginPage = () => {
               {loading ? 'Signing In...' : 'Sign In'}
             </button>
           </form>
+
+          <div className="mt-4">
+            <button
+              onClick={googleLogin}
+              disabled={loading}
+              className="w-full bg-white border border-gray-300 text-gray-700 py-3 px-4 rounded-lg font-semibold hover:bg-gray-50 transition-all disabled:opacity-50"
+            >
+              {loading ? 'Connecting...' : 'Continue with Google'}
+            </button>
+            <p className="mt-2 text-xs text-gray-500 text-center">
+              Google login works when Firebase Auth is configured in the frontend environment.
+            </p>
+          </div>
 
           {/* Demo Logins */}
           <div className="mt-6 pt-6 border-t border-gray-200">

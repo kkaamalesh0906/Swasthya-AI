@@ -564,7 +564,6 @@ app.post('/api/messaging/broadcast', async (req, res) => {
 app.post('/webhooks/telegram', async (req, res) => {
   try {
     const update = req.body;
-const twilioClient = (twilioAccountSid && twilioAuthToken) ? twilio(twilioAccountSid, twilioAuthToken) : null;
     if (!msg) return res.sendStatus(200);
 
     const chatId = msg.chat.id;
@@ -611,9 +610,6 @@ const twilioClient = (twilioAccountSid && twilioAuthToken) ? twilio(twilioAccoun
     res.sendStatus(200);
   } catch (err) {
     console.error('Telegram webhook error', err?.message || err);
-    if (!twilioClient) {
-      return res.status(503).json({ error: 'Twilio not configured' });
-    }
     res.sendStatus(500);
   }
 });
@@ -654,10 +650,6 @@ app.post('/webhooks/twilio', async (req, res) => {
     const xml = `<Response><Message>${escapeXml(reply)}</Message></Response>`;
     res.send(xml);
   } catch (err) {
-          if (!twilioClient) {
-            results.push({ type: 'sms', to: recipient.to, success: false, error: 'Twilio not configured' });
-            break;
-          }
     console.error('Twilio webhook error', err?.message || err);
     res.set('Content-Type', 'text/xml');
     res.send('<Response></Response>');
@@ -667,14 +659,13 @@ app.post('/webhooks/twilio', async (req, res) => {
 /* =========================
    Legacy endpoints (for backward compatibility)
    ========================= */
-          if (!twilioClient) {
-            results.push({ type: 'whatsapp', to: recipient.to, success: false, error: 'Twilio not configured' });
-            break;
-          }
 
 app.post('/api/publish/sms', async (req, res) => {
   const { to, body } = req.body;
   try {
+    if (!twilioClient) {
+      return res.status(503).json({ error: 'Twilio not configured' });
+    }
     const message = await twilioClient.messages.create({
       from: process.env.TWILIO_PHONE_NUMBER || '+19786222408',
       to,
@@ -689,6 +680,9 @@ app.post('/api/publish/sms', async (req, res) => {
 app.post('/api/publish/whatsapp', async (req, res) => {
   const { to, body } = req.body;
   try {
+    if (!twilioClient) {
+      return res.status(503).json({ error: 'Twilio not configured' });
+    }
     const message = await twilioClient.messages.create({
       from: 'whatsapp:+14155238886',
       to: `whatsapp:${to}`,

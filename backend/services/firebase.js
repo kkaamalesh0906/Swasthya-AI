@@ -27,7 +27,7 @@ if (serviceAccount) {
     });
   }
 } else {
-  console.warn('Firebase service account not configured. Chat history and reminders will be disabled.');
+  console.warn('Firebase service account not configured. Chat history and reminders will be disabled until GOOGLE_APPLICATION_CREDENTIALS or the local service account file is available.');
 }
 
 const db = serviceAccount ? admin.database() : null;
