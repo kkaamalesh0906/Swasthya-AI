@@ -1,0 +1,20 @@
+version: "3.1"
+
+stories:
+  - story: user asks for health alerts
+    steps:
+      - intent: ask_alerts
+      - action: action_get_health_alerts
+
+  - story: user asks about outbreaks
+    steps:
+      - intent: ask_outbreaks
+      - action: action_get_outbreaks
+
+  # Optional combined flow to reinforce action selection
+  - story: alerts then outbreaks follow-up
+    steps:
+      - intent: ask_alerts
+      - action: action_get_health_alerts
+      - intent: ask_outbreaks
+      - action: action_get_outbreaks

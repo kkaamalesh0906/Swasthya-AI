@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "firebase-admin": "^13.5.0"
+  },
+  "scripts": {
+    "start:all": "powershell -NoProfile -ExecutionPolicy Bypass -File ./start-all.ps1"
+  }
+}

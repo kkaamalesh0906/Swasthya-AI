@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediTrack Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard">
+  
+  <aside class="sidebar" role="navigation" aria-label="Main Navigation">
+    <h2 class="logo">🩺 MediTrack</h2>
+    <nav>
+      <ul>
+        <li><a href="#" onclick="showSection('reports')" id="nav-reports">📁 Reports</a></li>
+  <li><a href="#" onclick="showSection('chat')" id="nav-chat">🤖 AI Assistant</a></li>
+  <li><a href="#" onclick="showSection('alerts')" id="nav-alerts">🚨 Alerts</a></li>
+  <li><a href="#" onclick="showSection('hospitals')" id="nav-hospitals">🏥 Hospitals</a></li>
+  <li><a href="#" onclick="showSection('emergency')" id="nav-emergency">🆘 Emergency</a></li>
+  <li><a href="#" onclick="showSection('reminders')" id="nav-reminders">⏰ Reminders</a></li>
+  <li><a href="#" onclick="showSection('history')" id="nav-history">📝 Health History</a></li>
+  <li><a href="#" onclick="showSection('profile')" id="nav-profile">👤 Profile</a></li>
+        <li><a href="index.html" class="logout">🔴 Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  
+  <main>
+    <header>
+      <h3>Welcome Back, <span class="username">Priya Verma</span>👋</h3>
+    </header>
+
+    
+    <section id="reports" class="dashboard-section active" aria-labelledby="nav-reports">
+      <h2>My Reports</h2>
+      <div class="reports-grid">
+        <div class="report-card">
+          <span>ABDM ECG Report.pdf</span>
+          <button aria-label="View Report">👁️</button>
+          <button aria-label="Download Report">⬇️</button>
+        </div>
+        <div class="report-card">
+          <span>X-Ray Result.pdf</span>
+          <button aria-label="View Report">👁️</button>
+          <button aria-label="Download Report">⬇️</button>
+        </div>
+        <button class="btn upload-btn">Upload Report</button>
+      </div>
+    </section>
+
+    <section id="reminders" class="dashboard-section" aria-labelledby="nav-reminders">
+      <h2>Health Reminders</h2>
+      <div id="remindersStatus" class="small"></div>
+      <ul id="reminderList" class="alerts"></ul>
+      <form id="reminderForm" class="history-form" onsubmit="return createReminder(event)">
+        <input type="tel" id="remTo" placeholder="Recipient phone (e.g., +919876543210)" required>
+        <select id="remChannel" required>
+          <option value="sms">SMS</option>
+          <option value="whatsapp">WhatsApp</option>
+        </select>
+        <input type="text" id="remMessage" placeholder="Reminder message" required>
+        <input type="datetime-local" id="remWhen" required>
+        <button type="submit">Create Reminder</button>
+      </form>
+      <p class="small">Note: Requires Firebase to be configured on the backend. If disabled, this panel will be read-only.</p>
+    </section>
+
+    
+    <section id="chat" class="dashboard-section" aria-labelledby="nav-chat">
+      <h2>AI Health Assistant</h2>
+      <div class="chat-controls">
+        <label for="chatLang">Voice language:</label>
+        <select id="chatLang" aria-label="Select voice language">
+          <option value="hi">Hindi (hi-IN)</option>
+          <option value="en">English (en)</option>
+          <option value="or">Odia (or)</option>
+          <option value="ta">Tamil (ta)</option>
+          <option value="te">Telugu (te)</option>
+        </select>
+      </div>
+      <div class="chat-box" id="chat-box">
+        <div class="bot-msg">Hello 👋 I'm your AI health assistant. How can I help you today?</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Ask about your health..." aria-label="Chat Input">
+        <button onclick="sendMessage()" aria-label="Send Message">Send</button>
+        <button onclick="speakLast()" aria-label="Speak Response">🔊</button>
+      </div>
+    </section>
+
+  
+    <section id="hospitals" class="dashboard-section" aria-labelledby="nav-hospitals">
+      <h2>Hospitals Near Me</h2>
+      <div class="hospital-actions">
+        <button onclick="useMyLocation()">📍 Use my location</button>
+        <a id="openMapsLink" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <div class="map">
+        <iframe id="mapFrame" width="100%" height="320" style="border:0" loading="lazy" allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed/v1/search?key=AIzaSyD-PLACEHOLDER&zoom=12&q=hospital">
+        </iframe>
+      </div>
+    </section>
+
+  <section id="alerts" class="dashboard-section" aria-labelledby="nav-alerts">
+      <h2>Outbreak & Vaccination Alerts</h2>
+      <div>
+        <label>State: <input type="text" id="alertState" placeholder="Odisha"></label>
+        <label>District: <input type="text" id="alertDistrict" placeholder="Khurda"></label>
+        <button onclick="loadAlerts()">Load Alerts</button>
+      </div>
+      <div id="alert-stats" class="alert-stats"></div>
+      <ul id="alertList" class="alerts"></ul>
+      <div class="vaccination">
+        <h3>Vaccination Schedule</h3>
+        <div id="vax-list"></div>
+      </div>
+    </section>
+
+    <section id="emergency" class="dashboard-section" aria-labelledby="nav-emergency">
+      <h2>Emergency Quick Access</h2>
+      <div id="emergencyNumbers" class="emergency-cards">
+        <button id="btnAmbulance" class="btn">🚑 Call 108</button>
+        <button id="btnHealthHelpline" class="btn">📞 104 Health Helpline</button>
+        <button id="btnWomenHelpline" class="btn">👩 1091 Women Helpline</button>
+      </div>
+      <div class="hospital-actions">
+        <button onclick="useMyLocation()">📍 Use my location</button>
+        <a id="openMapsLink2" href="#" target="_blank" rel="noopener">Open Hospitals in Google Maps</a>
+      </div>
+      <p class="small">Tip: Use the Hospitals section map for a live view around you.</p>
+    </section>
+
+    <section id="history" class="dashboard-section" aria-labelledby="nav-history">
+      <h2>My Health History</h2>
+      <div id="historyList" class="history-list" aria-live="polite"></div>
+      <form id="historyForm" class="history-form" onsubmit="return addHistory(event)">
+        <input type="text" id="histTitle" placeholder="Title (e.g., Fever)" required>
+        <input type="date" id="histDate" required>
+        <input type="text" id="histNotes" placeholder="Notes (medication, tests)">
+        <button type="submit">Add</button>
+      </form>
+      <p class="small">Requires backend Firebase config. If disabled, entries are kept only for this session.</p>
+    </section>
+
+  
+  <section id="profile" class="dashboard-section" aria-labelledby="nav-profile">
+      <h2>Profile</h2>
+      <div class="profile-card">
+        <h3>Ramesh Yadav</h3>
+        <p>📍 Delhi, India</p>
+        <p>📞 +91 9123458410</p>
+        <p>Blood Group: O+</p>
+        <p>Allergies: Dust</p>
+        <p>Conditions: Asthma, Diabetes</p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

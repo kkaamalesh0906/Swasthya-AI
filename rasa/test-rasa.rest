@@ -1,0 +1,6 @@
+# Rasa REST test payload (use Postman or curl)
+# Endpoint: http://localhost:5005/webhooks/rest/webhook
+{
+  "sender": "test_user",
+  "message": "health alerts"
+}
