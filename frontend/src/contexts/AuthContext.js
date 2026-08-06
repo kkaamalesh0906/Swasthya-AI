@@ -108,6 +108,7 @@ export const AuthProvider = ({ children }) => {
     currentUser,
     login,
     loginWithGoogle,
+    googleLoginAvailable: hasFirebaseConfig && !!auth && !!googleProvider,
     register,
     logout
   };

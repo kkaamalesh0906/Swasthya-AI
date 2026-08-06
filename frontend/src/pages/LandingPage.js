@@ -19,9 +19,6 @@ const LandingPage = () => {
               </span>
             </div>
             <div className="flex space-x-4">
-              <Link to="/login" className="text-gray-600 hover:text-blue-600 px-4 py-2 rounded-lg transition-colors">
-                Login
-              </Link>
               <Link to="/register" className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all">
                 Get Started Free
               </Link>
@@ -50,6 +47,9 @@ const LandingPage = () => {
           <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
             <Link to="/register" className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow hover:shadow-2xl transition-all transform hover:scale-105">
               🚀 Start Free Consultation
+            </Link>
+            <Link to="/login" className="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-blue-600 hover:text-white transition-all">
+              Sign In to Account
             </Link>
           </div>
         </div>
