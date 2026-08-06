@@ -38,7 +38,7 @@ const LoginPage = () => {
   const demoLogin = async (type) => {
     setLoading(true);
     const credentials = type === 'admin' 
-      ? { email: 'admin@demo.com', password: 'admin123' }
+      ? { email: 'kkaamalesh09022006@gmail.com', password: 'admin123' }
       : { email: 'user@demo.com', password: 'demo123' };
     
     const result = await login(credentials.email, credentials.password);
@@ -56,15 +56,25 @@ const LoginPage = () => {
     setLoading(true);
     setError('');
 
+    if (!googleLoginAvailable) {
+      setError('Google login is not configured. Add the Firebase env values in frontend/.env and enable Google sign-in in Firebase Console.');
+      setLoading(false);
+      return;
+    }
+
     const result = await loginWithGoogle();
     if (result.success) {
-      navigate('/dashboard');
+      navigate(result.user?.role === 'admin' ? '/admin' : '/dashboard');
     } else {
       setError(result.error);
     }
 
     setLoading(false);
   };
+
+  const googleLoginStatus = googleLoginAvailable
+    ? 'Google sign-in is enabled.'
+    : 'Google sign-in is unavailable until Firebase Auth env values are set.';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -133,17 +143,19 @@ const LoginPage = () => {
             </button>
           </form>
 
-          {googleLoginAvailable && (
-            <div className="mt-4">
-              <button
-                onClick={googleLogin}
-                disabled={loading}
-                className="w-full bg-white border border-gray-300 text-gray-700 py-3 px-4 rounded-lg font-semibold hover:bg-gray-50 transition-all disabled:opacity-50"
-              >
-                {loading ? 'Connecting...' : 'Continue with Google'}
-              </button>
-            </div>
-          )}
+          <div className="mt-4">
+            <button
+              onClick={googleLogin}
+              type="button"
+              disabled={loading}
+              className="w-full bg-white border border-gray-300 text-gray-700 py-3 px-4 rounded-lg font-semibold hover:bg-gray-50 transition-all disabled:opacity-50"
+            >
+              {loading ? 'Connecting...' : googleLoginAvailable ? 'Continue with Google' : 'Google Login Not Configured'}
+            </button>
+            <p className="mt-2 text-center text-xs text-gray-500">
+              {googleLoginStatus}
+            </p>
+          </div>
 
           {/* Demo Logins */}
           <div className="mt-6 pt-6 border-t border-gray-200">

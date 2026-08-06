@@ -91,7 +91,14 @@ app.get('/metrics', async (req, res) => {
   try {
     if (features.remindersEnabled) {
       const db = require('./services/firebase');
-      const snap = await db.ref('reminders').once('value');
+      if (db) {
+        const snap = await Promise.race([
+          db.ref('reminders').once('value'),
+          new Promise((resolve) => setTimeout(() => resolve(null), 3000))
+        ]);
+        if (!snap) {
+          throw new Error('Reminder stats timed out');
+        }
       const val = snap.val() || {};
       const arr = Object.values(val);
       const counts = arr.reduce((acc, x) => {
@@ -101,6 +108,7 @@ app.get('/metrics', async (req, res) => {
         return acc;
       }, { total: 0 });
       reminderStats = counts;
+      }
     }
   } catch {}
   res.json({
@@ -171,7 +179,7 @@ app.get('/', (req, res) => {
 app.listen(PORT, () => {
   console.log(`✅ HealthBot API running on http://localhost:${PORT}`);
   console.log(`✅ Demo Login: user@demo.com / demo123`);
-  console.log(`✅ Demo Admin: admin@demo.com / admin123`);
+  console.log(`✅ Demo Admin: kkaamalesh09022006@gmail.com / admin123`);
 });
 
 // Start background reminder scheduler (runs every minute)

@@ -3,6 +3,8 @@ import { signInWithPopup } from 'firebase/auth';
 import { API_BASE } from '../config';
 import { auth, googleProvider, hasFirebaseConfig } from '../firebase';
 
+const ADMIN_EMAIL = 'kkaamalesh09022006@gmail.com';
+
 const AuthContext = createContext();
 
 export const useAuth = () => {
@@ -84,7 +86,7 @@ export const AuthProvider = ({ children }) => {
         id: firebaseUser.uid,
         name: firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Google User',
         email: firebaseUser.email,
-        role: 'user',
+        role: firebaseUser.email === ADMIN_EMAIL ? 'admin' : 'user',
         photoURL: firebaseUser.photoURL || null,
         provider: 'google'
       };

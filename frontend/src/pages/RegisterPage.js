@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
+const ADMIN_EMAIL = 'kkaamalesh09022006@gmail.com';
+
 const RegisterPage = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -34,6 +36,12 @@ const RegisterPage = () => {
 
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match');
+      setLoading(false);
+      return;
+    }
+
+    if (formData.role === 'admin' && formData.email !== ADMIN_EMAIL) {
+      setError('Admin accounts are reserved for the official admin email.');
       setLoading(false);
       return;
     }
@@ -121,8 +129,11 @@ const RegisterPage = () => {
                   required
                 >
                   <option value="user">User</option>
-                  <option value="admin">Admin</option>
+                  <option value="admin" disabled>Admin (reserved)</option>
                 </select>
+                <p className="mt-2 text-xs text-gray-500">
+                  Admin access is reserved for {ADMIN_EMAIL} and can only be used with Google sign-in.
+                </p>
               </div>
             </div>
 
