@@ -27,14 +27,6 @@ const UserDashboard = () => {
     return formatDate(d);
   };
 
-  useEffect(() => {
-    if (!currentUser) {
-      navigate('/login');
-      return;
-    }
-    fetchUserData();
-  }, [currentUser, navigate, fetchUserData]);
-
   const refreshRecentChats = useCallback(async () => {
     if (!currentUser) return;
     try {
@@ -86,6 +78,14 @@ const UserDashboard = () => {
       console.error('Error fetching user data:', error);
     }
   }, [currentUser, refreshRecentChats]);
+
+  useEffect(() => {
+    if (!currentUser) {
+      navigate('/login');
+      return;
+    }
+    fetchUserData();
+  }, [currentUser, navigate, fetchUserData]);
 
   // Auto-refresh recent chats when viewing the 'Recent Chats' tab
   useEffect(() => {
