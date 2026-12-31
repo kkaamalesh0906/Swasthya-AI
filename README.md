@@ -15,6 +15,30 @@ An intelligent multilingual health assistant designed for rural healthcare acces
 - 👑 **Admin Portal** - Complete system management
 - 🔒 **Privacy Focused** - Secure and confidential health data
 
+## 🚀 GitHub Pages Deployment
+
+The frontend is configured to deploy from the `main` branch using GitHub Actions. Its expected URL is:
+
+`https://kkaamalesh0906.github.io/Swasthya-AI/`
+
+To enable deployment, open the repository's **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The workflow runs on a push to `main` when frontend files change.
+
+Deploy the backend from the repository root using Render's **New → Blueprint** flow and select this repository; Render will read `render.yaml`. Set the requested `GEMINI_API_KEY` in Render. After deployment, copy the backend's public HTTPS URL into the `REACT_APP_API_BASE` repository variable below, then rerun the Pages workflow.
+
+In **Settings → Secrets and variables → Actions → Variables**, add these repository variables before deploying:
+
+- `REACT_APP_API_BASE`: the public HTTPS URL of the deployed backend, with no trailing slash
+- `REACT_APP_FIREBASE_API_KEY`
+- `REACT_APP_FIREBASE_AUTH_DOMAIN`
+- `REACT_APP_FIREBASE_PROJECT_ID`
+- `REACT_APP_FIREBASE_APP_ID`
+- `REACT_APP_FIREBASE_STORAGE_BUCKET` (optional)
+- `REACT_APP_FIREBASE_MESSAGING_SENDER_ID` (optional)
+
+GitHub Pages hosts only the frontend. The Express backend must be deployed separately to a Node.js host such as Render; chat, analytics, reports, and other API-backed features will not work publicly until `REACT_APP_API_BASE` points to that backend. After setting variables or changing code, push to `main` and check the **Actions** tab for the Pages deployment URL and status.
+
+This repository currently uses demo authentication and client-side role checks. Do not use it to protect real personal health data or treat the admin dashboard as production-secure until server-side identity-token verification and authorization are implemented.
+
 ## 🚀 Live Demo
 
 - **Web App:** [Your Deployed URL]

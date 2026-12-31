@@ -2,6 +2,7 @@
   "name": "health-chatbot-frontend",
   "version": "1.0.0",
   "private": true,
+  "homepage": "https://kkaamalesh0906.github.io/Swasthya-AI",
   "dependencies": {
     "autoprefixer": "^10.4.15",
     "firebase": "^12.17.1",
