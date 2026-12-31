@@ -33,7 +33,7 @@ const UserDashboard = () => {
       return;
     }
     fetchUserData();
-  }, [currentUser, navigate]);
+  }, [currentUser, navigate, fetchUserData]);
 
   const refreshRecentChats = useCallback(async () => {
     if (!currentUser) return;
@@ -58,7 +58,7 @@ const UserDashboard = () => {
     }
   }, [currentUser]);
 
-  const fetchUserData = async () => {
+  const fetchUserData = useCallback(async () => {
     try {
       const base = process.env.REACT_APP_API_BASE || 'http://localhost:5000';
       // Fetch health data
@@ -85,7 +85,7 @@ const UserDashboard = () => {
     } catch (error) {
       console.error('Error fetching user data:', error);
     }
-  };
+  }, [currentUser, refreshRecentChats]);
 
   // Auto-refresh recent chats when viewing the 'Recent Chats' tab
   useEffect(() => {

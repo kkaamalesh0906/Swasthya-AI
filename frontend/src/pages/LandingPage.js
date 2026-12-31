@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 
 const LandingPage = () => {
-  const [showDemo, setShowDemo] = useState(false);
-
   return (
     <div className="min-h-screen bg-animated-soft">
       {/* Header */}

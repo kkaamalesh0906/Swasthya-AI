@@ -1,14 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { useAuth } from '../contexts/AuthContext';
+import React, { useState } from 'react';
 
 const HealthQuiz = () => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
-  const [quizCompleted, setQuizCompleted] = useState(false);
   const [score, setScore] = useState(0);
   const [selectedLanguage, setSelectedLanguage] = useState('en');
   const [showResults, setShowResults] = useState(false);
-  const { currentUser } = useAuth();
 
   const languages = {
     'en': 'English',
@@ -232,7 +229,6 @@ const HealthQuiz = () => {
     });
 
     setScore(Math.round((totalScore / maxScore) * 100));
-    setQuizCompleted(true);
     setShowResults(true);
   };
 
@@ -335,7 +331,6 @@ const HealthQuiz = () => {
   const restartQuiz = () => {
     setCurrentQuestion(0);
     setAnswers({});
-    setQuizCompleted(false);
     setScore(0);
     setShowResults(false);
   };
